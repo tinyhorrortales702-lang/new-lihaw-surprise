@@ -72,6 +72,15 @@ $('openGift').addEventListener('click', () => {
 
 $('loveButton').addEventListener('click', () => {
   show(loveScreen);
+
+  // Start romantic music when the love button is tapped.
+  const music = $('loveMusic');
+  music.volume = 0.35;
+  music.currentTime = 0;
+  music.play().catch(() => {
+    console.log('Music could not start. Check love.mp3 file.');
+  });
+
   startLoveLines();
 });
 
@@ -98,7 +107,6 @@ function startLoveLines() {
     $('loveContainer').appendChild(line);
     $('counter').textContent = `${loveCount} / 1000`;
 
-    // Keep the newest lines visible on mobile.
     if (loveCount % 5 === 0) {
       line.scrollIntoView({ behavior: 'smooth', block: 'end' });
     }
