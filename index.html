@@ -4,91 +4,141 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>For My Princess ❤️</title>
+  <meta name="theme-color" content="#080518">
+  <title>Taliha's Universe 🌌</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div id="particles"></div>
+  <div id="space">
+    <canvas id="stars"></canvas>
+    <div class="nebula nebula-one"></div>
+    <div class="nebula nebula-two"></div>
+    <div class="shooting-stars" id="shootingStars"></div>
 
-  <main id="opening" class="screen">
-    <div class="stars"></div>
+    <div class="top-title">
+      <span>✦ A SPECIAL GALAXY ✦</span>
+      <h1>TALIHA'S UNIVERSE</h1>
+      <p>A whole universe created just for you</p>
+    </div>
 
-    <div class="gift" id="gift">
-      <div class="gift-lid">
-        <div class="ribbon"></div>
+    <section id="intro" class="intro">
+      <div class="intro-orb">🌌</div>
+      <h2>Somewhere Beyond The Stars...</h2>
+      <p>There is a little universe waiting for you, Princess.</p>
+      <button id="enterBtn">ENTER MY UNIVERSE 🚀</button>
+    </section>
+
+    <section id="universe" class="universe hidden">
+      <div class="universe-heading">
+        <h2>Choose Your Planet ✨</h2>
+        <p>Touch every planet to discover its magic</p>
       </div>
-      <div class="gift-box">
-        <div class="vertical-ribbon"></div>
-        <div class="bow">🎀</div>
+
+      <div class="solar-system">
+
+        <div class="orbit orbit-one">
+          <button class="planet planet-moon" data-planet="moon">
+            <span>🌙</span>
+            <small>MOON OF DUAS</small>
+          </button>
+        </div>
+
+        <div class="orbit orbit-two">
+          <button class="planet planet-love" data-planet="love">
+            <span>💗</span>
+            <small>PLANET OF LOVE</small>
+          </button>
+        </div>
+
+        <div class="orbit orbit-three">
+          <button class="planet planet-cute" data-planet="cute">
+            <span>🪐</span>
+            <small>CUTE PLANET</small>
+          </button>
+        </div>
+
+        <div class="orbit orbit-four">
+          <button class="planet planet-dreams" data-planet="dreams">
+            <span>⭐</span>
+            <small>STAR OF DREAMS</small>
+          </button>
+        </div>
+
+        <div class="orbit orbit-five">
+          <button class="planet planet-rose" data-planet="rose">
+            <span>🌹</span>
+            <small>ROSE PLANET</small>
+          </button>
+        </div>
+
+        <div class="orbit orbit-six">
+          <button class="planet planet-treasure" data-planet="treasure">
+            <span>💎</span>
+            <small>TREASURE PLANET</small>
+          </button>
+        </div>
+
+        <div class="orbit orbit-seven">
+          <button class="planet planet-princess" data-planet="princess">
+            <span>👑</span>
+            <small>PRINCESS PLANET</small>
+          </button>
+        </div>
+
+        <div class="sun">
+          <div class="sun-inner">✨</div>
+        </div>
+      </div>
+
+      <div class="progress-area">
+        <p>UNIVERSE EXPLORATION</p>
+        <div class="progress-track">
+          <div id="progressBar"></div>
+        </div>
+        <span id="progressText">0 / 7 PLANETS DISCOVERED</span>
+      </div>
+    </section>
+
+    <div id="planetModal" class="modal hidden">
+      <div class="modal-card">
+        <button id="closeModal" class="close-btn">✕</button>
+        <div id="modalIcon" class="modal-icon">🌙</div>
+        <span class="modal-label">A SECRET FROM THE UNIVERSE</span>
+        <h2 id="modalTitle">Moon of Duas</h2>
+        <div class="modal-divider"></div>
+        <p id="modalMessage"></p>
+        <div id="modalExtra"></div>
+        <button id="modalNext">BACK TO THE GALAXY ✨</button>
       </div>
     </div>
 
-    <h1>Something Very Big Is Inside!</h1>
-    <p>A special surprise is waiting for you, Lihawww ❤️</p>
+    <div id="finalModal" class="modal hidden">
+      <div class="modal-card final-card">
+        <div class="modal-icon">👑</div>
+        <span class="modal-label">THE MOST SPECIAL PLANET</span>
+        <h2>For My Princess Talihaa</h2>
+        <div class="modal-divider"></div>
+        <p>
+          If all the stars in this universe had a name,
+          I would name the brightest one after you.
 
-    <button id="openGift">TAP TO OPEN 🎁</button>
-  </main>
+          May every dream find its way to you.
+          May happiness always surround you.
+          May your days be filled with beautiful moments,
+          endless blessings and countless reasons to smile.
 
-  <main id="celebration" class="screen hidden">
-    <div id="fireworks"></div>
-
-    <h1 class="birthday-title">
-      HAPPY BIRTHDAY<br>
-      <span>LIHAWWW! ❤️</span>
-    </h1>
-
-    <div class="photo-frame">
-      <img src="chat6.png.jpeg" alt="Our Special Memory">
+          You deserve a universe full of beautiful things.
+        </p>
+        <h3>Happy Birthday, My Princess! ❤️</h3>
+        <button id="finalClose">EXPLORE THE UNIVERSE AGAIN 🌌</button>
+      </div>
     </div>
 
-    <h2>My Forever Princess 👑</h2>
-
-    <button id="loveButton">1000 REASONS WHY I LOVE YOU ❤️</button>
-  </main>
-
-  <main id="loveScreen" class="screen hidden">
-    <h1 class="love-heading">1000 TIMES... I LOVE YOU ❤️</h1>
-    <div class="counter" id="counter">0 / 1000</div>
-
-    <div id="loveContainer"></div>
-
-    <button id="finishButton" class="hidden">
-      ONE LAST SURPRISE ❤️
-    </button>
-  </main>
-
-  <main id="finalScreen" class="screen hidden">
-    <div class="crown">👑</div>
-
-    <h1>Happy Birthday<br>My Princess!</h1>
-
-    <div class="final-message">
-      My Dearest Lihawww ❤️
-
-      You deserve all the happiness in this world.
-
-      You deserve endless smiles, beautiful memories,
-      countless blessings and every little thing
-      that makes your heart happy.
-
-      May your life always be filled with love,
-      peace, success and beautiful surprises.
-
-      Never forget how precious and special you are.
-
-      Keep shining, keep smiling and always stay
-      the beautiful soul you are.
-
-      You deserve the entire universe and even more.
-
-      Forever Special, My Lihawww! 🥹❤️
+    <div class="bottom-note">
+      MADE OF STARS, DREAMS & A LITTLE MAGIC ✦
     </div>
-
-    <h2 class="final-name">Once Again, Happy Birthday Talihaa! 💗</h2>
-  </main>
-
-  <audio id="celebrationSound" src="celebration.mp3" preload="auto"></audio>
+  </div>
 
   <script src="script.js"></script>
 </body>
