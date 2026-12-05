@@ -117,4 +117,16 @@ function startLoveLines() {
 $('finishButton').addEventListener('click', () => {
   show(finalScreen);
   rain(['❤️', '👑', '🌹', '💗', '✨'], 80);
+});window.addEventListener('load', () => {
+  const music = $('loveMusic');
+  music.volume = 0.25;
+
+  music.play().catch(() => {
+    const startMusic = () => {
+      music.play().catch(() => {});
+      document.removeEventListener('click', startMusic);
+    };
+
+    document.addEventListener('click', startMusic);
+  });
 });
