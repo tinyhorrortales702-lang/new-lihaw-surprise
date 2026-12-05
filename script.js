@@ -78,7 +78,7 @@ $('loveButton').addEventListener('click', () => {
   music.volume = 0.35;
   music.currentTime = 0;
   music.play().catch(() => {
-    console.log('Music could not start. Check love.mp3 file.');
+    console.log('Music could not start. Check love.mp3.m4a file.');
   });
 
   startLoveLines();
